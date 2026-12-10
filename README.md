@@ -7,8 +7,8 @@
 `server.properties`:
 
 ```
-resource-pack=<릴리스의 Xmas_ResourcePack_v1.zip 다운로드 URL>
-resource-pack-sha1=b3325d5773c0fd95a8bfdeed5dac6c22f61a3854
+resource-pack=https://github.com/molangkang-cell/Minecraft-Xmas/releases/download/v2/Xmas_ResourcePack_v2.zip
+resource-pack-sha1=376f4195b31cc619e74e56424034036d2db2feb1
 resource-pack-required=false
 ```
 
@@ -28,7 +28,19 @@ resource-pack-required=false
 - **쿠키 토템** — 불사의 토템 상위. 발동하면 바닐라 효과 위에 공중부양 5초 + 신속·점프 강화·힘 30초 + 포만감
 - **사탕 지팡이** — 좌클릭 그랩훅(최대 40블록). 매달린 중 좌클릭으로 놓으면 관성이 남는다
 
-바닐라 텍스처를 덮어쓰지 않는다. `minecraft:item_model` 컴포넌트로만 구분하므로 야생에서 주운 메이스·토템·구리 검은 그대로다.
+아이템 3종은 `minecraft:item_model` 컴포넌트로만 구분한다. 바닐라 메이스·토템·구리 검의 텍스처는 건드리지 않는다.
+
+## 같이 들어있는 친구 텍스처 (v2부터)
+
+친구가 만든 리소스팩을 합쳤다. 서버는 `resource-pack=` 을 하나만 받기 때문에 하나로 묶었다.
+이쪽은 **바닐라 텍스처를 덮어쓴다** — 야생에서 주운 구리 검도 모양이 바뀐다.
+
+| 파일 | 바닐라와 다른 픽셀 |
+|---|---|
+| `item/allay_spawn_egg.png` | 174 / 256 |
+| `item/armadillo_spawn_egg.png` | 158 / 256 |
+| `item/axolotl_spawn_egg.png` | 0 / 256 (바닐라와 같은 그림) |
+| `item/copper_sword.png` | 126 / 256 |
 
 ## 던전
 
@@ -42,6 +54,7 @@ resource-pack-required=false
 
 ## 데이터팩
 
-데이터팩은 월드 폴더의 `datapacks/` 에 넣고 `/reload`.
+데이터팩은 월드 폴더의 `datapacks/` 에 넣고 `/reload`. 진입점은 `xmas:gift_load` / `xmas:gift_tick` 이다.
 
-> 같은 `xmas` 네임스페이스를 쓰는 다른 데이터팩과 같이 켜면 `xmas:load` / `xmas:tick` 이 충돌한다.
+> 같은 `xmas` 네임스페이스를 쓰는 다른 데이터팩(예: 크리스마스 자판기 + 지옥의 삼두루돌프)과 같이 켜도
+> 충돌하지 않도록 진입점 이름을 `gift_` 로 분리해 두었다.
